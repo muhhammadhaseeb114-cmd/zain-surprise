@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zain Only</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 390px;
+            animation: fadeIn 0.4s ease;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .icon {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: #f5c518;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #e5e5e5;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 85%;
+            padding: 13px 20px;
+            border-radius: 50px;
+            border: 1.5px solid #444;
+            background: #141414;
+            color: #f5c518;
+            font-size: 15px;
+            text-align: center;
+            letter-spacing: 1.5px;
+            outline: none;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        input:focus {
+            border-color: #f5c518;
+        }
+        .hint {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+        .error {
+            color: #ff4757;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .gold-btn {
+            background: #f5c518;
+            color: #000000;
+            border: none;
+            padding: 13px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(245, 197, 24, 0.35);
+            transition: transform 0.2s;
+        }
+        .gold-btn:active {
+            transform: scale(0.95);
+        }
+        .letter-box {
+            background: #121212;
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 28px 20px;
+        }
+        .typing-text {
+            min-height: 100px;
+            font-size: 16px;
+            color: #ffffff;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 20px;
+        }
+        #noBtn {
+            background: #1f1f1f;
+            color: #ffffff;
+            border: 1px solid #444;
+            padding: 10px 26px;
+            font-size: 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ps-note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 16px;
+        }
+        .signature {
+            color: #f5c518;
+            font-weight: 600;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="step1">
+        <div class="icon">🔒</div>
+        <h1>For Zain Only</h1>
+        <p>Ye surprise sirf tumhare liye hai Zain.<br>Secret code daalo or andar aao ✨</p>
+        <input type="text" id="secretInput" placeholder="SECRET CODE" aria-label="Secret code">
+        <div class="hint">Hint: Tumhara naam hai 😊</div>
+        <div class="error" id="errorMsg">Galat code! ZAIN likho 😉</div>
+        <button class="gold-btn" onclick="checkCode()">Unlock 🔓</button>
+    </div>
+
+    <div class="container hidden" id="step2">
+        <div class="icon">🖤</div>
+        <h1>Zain, Ek Minute Ruko Na...</h1>
+        <p>Tum naraz ho, mujhe pata hai...<br>Ek baar ye poora dekh to lo 🥺</p>
+        <button class="gold-btn" onclick="goToStep3()">Acha dekh leta hun 😒</button>
+    </div>
+
+    <div class="container hidden" id="step3">
+        <div class="letter-box">
+            <h1>Zain, Sorry Yaar... 🌕</h1>
+            <div class="typing-text" id="typedMessage"></div>
+            <button class="gold-btn hidden" id="nextBtn" onclick="goToStep4()">Aage dekhu? 👉</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="step4">
+        <h1>Zain, Ab To Maan Jao Na? 🌕</h1>
+        <p>Agar maaf kar diya hai to YES dabao<br>Agar abhi bhi gussa ho to NO dabao</p>
+        <div class="btn-group">
+            <button class="gold-btn" onclick="goToStep5()">YES, Maaf Kiya ✨</button>
+            <button id="noBtn">NO 😤</button>
+        </div>
+        <div class="ps-note">P.S - NO wala button bhag jayega 😂</div>
+    </div>
+
+    <div class="container hidden" id="step5">
+        <div class="icon">💫</div>
+        <h1>Yayyy! Zain Maan Gaya! 🥳</h1>
+        <p>Mujhe pata tha mera Zain bhai itna acha hai, wo mujhe kabhi naraz nahi rehne dega.</p>
+        <div class="signature">- Tumhara Bestie</div>
+        <p style="margin-top: 12px;">Ab chalo, aik bar galy milty hain 1 tight wala hug 🤗<br>Or ab narazgi khatam, pakka promise! ❤️🫂</p>
+    </div>
+
+    <script>
+        function checkCode() {
+            const val = document.getElementById('secretInput').value.trim().toLowerCase();
+            if (val === 'zain') {
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+
+        document.getElementById('secretInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkCode();
+        });
+
+        function goToStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            typeWriter();
+        }
+
+        const fullText = "I am sorry Zain yar, galti kis sy ni hoti? Maaf krdena plz yr 🥹 Meri Jan Bhai 🥹❤️❤️";
+        let idx = 0;
+
+        function typeWriter() {
+            const target = document.getElementById('typedMessage');
+            if (idx < fullText.length) {
+                target.innerHTML += fullText.charAt(idx);
+                idx++;
+                setTimeout(typeWriter, 55);
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+            }
+        }
+
+        function goToStep4() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        }
+
+        function goToStep5() {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(20, x)}px`;
+            noBtn.style.top = `${Math.max(20, y)}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+    </script>
+</body>
+</html>
